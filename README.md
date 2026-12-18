@@ -3,12 +3,9 @@
 **Poojitha Krishna Jonnalagadda** — Senior SAP Functional Consultant & Data Engineer · 9 years · SAP SD/MM/PP + S/4HANA (OTC/P2P) · Virginia Beach, VA
 pkj08.work@gmail.com · [linkedin.com/in/poojithaj11](https://linkedin.com/in/poojithaj11) · H4 EAD, no sponsorship required
 
-An end-to-end data engineering project: sample SAP-style Order-to-Cash
-extracts go in one end, and a star-schema warehouse with business KPIs
-comes out the other — built, modelled and queried the way I build reporting
-data on migration and OTC programmes (programme background: 25,000
-master-data records across 35 data objects and 8 plants, 250 integration
-test scenarios, at Infogain).
+## Why I built this
+
+On OTC programmes, the questions I get asked are always the same few: what's our fill rate, are we delivering on time, does billing match what actually shipped. Answering them out of raw SAP extracts is painful — the data's spread across orders, deliveries and billing, and some of it is just wrong. So this is the version I build for reporting: sample SAP-style Order-to-Cash extracts go in one end, a star-schema warehouse with those KPIs comes out the other. It's built and queried the way I build reporting data on migration and OTC programmes (programme background: 25,000 master-data records across 35 data objects and 8 plants, 250 integration test scenarios, at Infogain).
 
 > **Sample-data disclaimer:** every row in `sample_input/` is
 > SYNTHETIC/SAMPLE data, generated for this demonstration. Customer and
@@ -33,7 +30,7 @@ star schema in SQLite (otc_mart.db)
            (measures: powerbi_dax_measures.md)
 ```
 
-Design detail — grains, keys, relationships, and choices such as how
+The design detail — grains, keys, relationships, and choices like how
 cancelled orders and late deliveries are handled — is in
 [data_model.md](data_model.md).
 
@@ -44,10 +41,10 @@ python3 etl_build_mart.py   # builds otc_mart.db, writes reconciliation + DQ rep
 python3 run_kpis.py         # writes KPI results and the Power BI-ready CSVs
 ```
 
-No installs, no database server: Python 3 standard library (`csv`,
-`sqlite3`) only. `otc_mart.db` is a small (~60 KB) sample mart and is
-included so the SQL can be explored without rebuilding; running the ETL
-regenerates it from scratch.
+No installs, no database server — Python 3 standard library (`csv`,
+`sqlite3`) only. `otc_mart.db` is a small (~60 KB) sample mart, and I've
+included it so the SQL can be explored without rebuilding; running the ETL
+regenerates it from scratch anyway.
 
 ## KPIs (definitions in analytics_queries.sql)
 
@@ -61,11 +58,11 @@ regenerates it from scratch.
 | Top customers by net sales | billed net value per customer | top: C1010 — $3,925.00 |
 | Open orders not yet billed | order items with no billing document | 3 orders, $2,794.86 open |
 
-The sample data deliberately contains the defects real OTC data contains —
-a cancelled order, orders with no delivery, late deliveries, a partial
-delivery, a billing quantity mismatch, a negative-quantity item and an
-orphan delivery reference — so the DQ checks and KPIs have something real
-to catch. Reconciliation from the actual run: 51 order items = 50 loaded +
+I put the usual defects in the sample data on purpose — a cancelled order,
+orders with no delivery, late deliveries, a partial delivery, a billing
+quantity mismatch, a negative-quantity item, an orphan delivery reference.
+Real OTC data has all of these, and the DQ checks and KPIs need something
+real to catch. Reconciliation from the actual run: 51 order items = 50 loaded +
 1 rejected; 47 deliveries = 46 loaded + 1 rejected; 44 billing rows = 44
 loaded + 0 rejected — **RECONCILIATION: OK** (see
 `output/reconciliation_summary.txt`).

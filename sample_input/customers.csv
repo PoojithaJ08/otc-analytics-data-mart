@@ -1,0 +1,13 @@
+customer_id,customer_name,sales_org,region,country,credit_limit_usd
+C1001,Sample Retailer Alpha,1000,East,US,50000
+C1002,Sample Distributor Bravo,1000,East,US,50000
+C1003,Sample Wholesaler Charlie,2000,Central,US,50000
+C1004,Sample Retailer Delta,2000,Central,US,50000
+C1005,Sample Distributor Echo,3000,West,US,50000
+C1006,Sample Wholesaler Foxtrot,3000,West,US,50000
+C1007,Sample Retailer Golf,4000,South,US,50000
+C1008,Sample Distributor Hotel,4000,South,US,50000
+C1009,Sample Wholesaler India,1000,East,US,50000
+C1010,Sample Retailer Juliett,2000,Central,US,50000
+C1011,Sample Distributor Kilo,3000,West,US,50000
+C1012,Sample Wholesaler Lima,4000,South,US,50000

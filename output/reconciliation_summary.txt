@@ -1,0 +1,14 @@
+OTC Analytics Data Mart - reconciliation summary
+Source data: SYNTHETIC/SAMPLE extracts in sample_input/
+
+customers:          input 12 = dim_customer 12
+materials:          input 10 = dim_material 10
+sales_orders:       input 40 headers staged
+sales_order_items:  input 51 = fact_sales_orders 50 + rejected 1
+deliveries:         input 47 = fact_deliveries 46 + rejected 1
+billing:            input 44 = fact_billing 44 + rejected 0
+dim_date rows:      118
+dim_org rows:       4
+dq checks fired:    5 (see output/dq_report.csv)
+
+RECONCILIATION: OK - every input row is loaded or explicitly rejected

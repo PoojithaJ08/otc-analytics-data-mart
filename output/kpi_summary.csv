@@ -1,0 +1,5 @@
+query,kpi,metric,value
+Q1,Order fill rate,fill_rate_pct,95.57
+Q2,On-time delivery rate,on_time_pct,93.48
+Q3,Billing accuracy,billing_accuracy_pct,99.64
+Q4,Average order cycle time,avg_cycle_days,6.26

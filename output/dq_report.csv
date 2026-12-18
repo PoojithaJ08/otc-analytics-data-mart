@@ -1,0 +1,6 @@
+check,severity,detail,affected_rows
+non_positive_ordered_qty,REJECT,order items with ordered_qty <= 0 are excluded from fact_sales_orders,1
+orphan_delivery_reference,REJECT,deliveries with no matching sales order item are excluded from fact_deliveries,1
+billing_vs_delivery_qty_mismatch,WARN,"billing rows kept; billed_qty differs from delivered_qty (see KPI 3, billing accuracy)",1
+delivered_not_billed,INFO,valid delivered items with no billing document yet (open billing),2
+open_order_no_delivery,INFO,non-cancelled orders with no delivery yet (open orders),2

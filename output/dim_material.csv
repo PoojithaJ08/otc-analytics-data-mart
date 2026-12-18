@@ -1,0 +1,11 @@
+material_id,material_name,material_group,unit_price_usd,base_uom
+M100,Sample Widget Standard,WG,25.0,EA
+M101,Sample Widget Deluxe,WG,40.0,EA
+M102,Sample Gadget Basic,GD,60.0,EA
+M103,Sample Gadget Pro,GD,85.0,EA
+M104,Sample Component A,CP,12.5,EA
+M105,Sample Component B,CP,15.75,EA
+M106,Sample Accessory Kit,AC,30.0,EA
+M107,Sample Service Part,SP,45.0,EA
+M108,Sample Consumable Pack,CN,9.99,EA
+M109,Sample Premium Bundle,BD,120.0,EA
